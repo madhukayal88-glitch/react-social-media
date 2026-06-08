@@ -1,0 +1,73 @@
+import React, { useState } from "react";
+
+function App() {
+  const [text, setText] = useState("");
+  const [posts, setPosts] = useState([]);
+
+  const addPost = () => {
+    if (text.trim() === "") return;
+
+    setPosts([
+      ...posts,
+      {
+        id: Date.now(),
+        content: text,
+        likes: 0,
+      },
+    ]);
+
+    setText("");
+  };
+
+  const likePost = (id) => {
+    setPosts(
+      posts.map((post) =>
+        post.id === id
+          ? { ...post, likes: post.likes + 1 }
+          : post
+      )
+    );
+  };
+
+  const deletePost = (id) => {
+    setPosts(posts.filter((post) => post.id !== id));
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Social Media App</h1>
+
+      <input
+        type="text"
+        value={text}
+        placeholder="What's on your mind?"
+        onChange={(e) => setText(e.target.value)}
+      />
+
+      <button onClick={addPost}>Post</button>
+
+      {posts.map((post) => (
+        <div
+          key={post.id}
+          style={{
+            border: "1px solid gray",
+            margin: "10px 0",
+            padding: "10px",
+          }}
+        >
+          <p>{post.content}</p>
+
+          <button onClick={() => likePost(post.id)}>
+            Like ({post.likes})
+          </button>
+
+          <button onClick={() => deletePost(post.id)}>
+            Delete
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
